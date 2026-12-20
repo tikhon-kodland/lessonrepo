@@ -14,6 +14,11 @@ def test_needed_length():
 
     assert len(password) == 15
 
+def test_password_not_empty():
+    password = generate_password(15)
+
+    assert len(password) > 0
+
 """
 Допиши еще один тест из предложенных. Или придумай свой.
 Если сможешь написать больше, то будет круто!
