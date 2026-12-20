@@ -8,6 +8,20 @@ def test_password_characters():
     for char in password:
         assert char in valid_characters
 
+def test_needed_length():
+    """Тест что выдает пароль нужной длины"""
+    password = generate_password(15)
+
+    assert len(password) == 15
+
+def test_password_has_letters():
+    password = generate_password(12)
+    assert any(char.isalpha() for char in password), "В пароле должна быть хотя бы одна буква"
+
+def test_password_not_empty():
+    password = generate_password(15)
+    assert len(password) > 0
+
 
 def test_length():
     """Проверяем длину пароля"""
