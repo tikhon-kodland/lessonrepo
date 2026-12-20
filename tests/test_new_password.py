@@ -14,6 +14,24 @@ def test_needed_length():
 
     assert len(password) == 15
 
+
+def test_password_length():
+    """Тест, что длина пароля соответствует заданной"""
+    for length in (1, 12, 50):
+        assert len(generate_password(length)) == length
+
+
+def test_passwords_differ():
+    """Тест, что два сгенерированных подряд пароля различаются"""
+    first = generate_password(20)
+    second = generate_password(20)
+    assert first != second
+
+
+def test_default_password_length():
+    """Тест, что без аргумента генерируется пароль длиной 12 символов"""
+    assert len(generate_password()) == 12
+
 def test_password_has_letters():
     password = generate_password(12)
     assert any(char.isalpha() for char in password), "В пароле должна быть хотя бы одна буква"
