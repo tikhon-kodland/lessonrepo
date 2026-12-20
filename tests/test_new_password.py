@@ -22,12 +22,16 @@ def test_password_not_empty():
     password = generate_password(15)
     assert len(password) > 0
 
-"""
-Допиши еще один тест из предложенных. Или придумай свой.
-Если сможешь написать больше, то будет круто!
 
-Тест, что длина пароля соответствует заданной
-Тест, что два сгенерированных подряд пароля различаются
-"""
+def test_length():
+    """Проверяем длину пароля"""
+    password_length = 24
+    password = generate_password(password_length)
+    assert len(password) == password_length
 
-# Какая-то полезная информация
+
+def test_passwords():
+    """Проверяем, что пароли разные"""
+    first_password = generate_password(100)
+    second_password = generate_password(100)
+    assert first_password != second_password
