@@ -18,6 +18,9 @@ def test_password_has_letters():
     password = generate_password(12)
     assert any(char.isalpha() for char in password), "В пароле должна быть хотя бы одна буква"
 
+def test_password_not_empty():
+    password = generate_password(15)
+    assert len(password) > 0
 
 """
 Допиши еще один тест из предложенных. Или придумай свой.
